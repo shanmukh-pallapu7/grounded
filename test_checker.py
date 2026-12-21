@@ -1,9 +1,26 @@
 import unittest
 
 from checker import check
+from examples import EXAMPLES
 
 
 class CheckerTests(unittest.TestCase):
+    def test_examples(self):
+        expected = {
+            "Supported": ["SUPPORTED"],
+            "Unsupported": ["UNSUPPORTED"],
+            "Mixed": ["SUPPORTED", "UNSUPPORTED"],
+        }
+        self.assertEqual(EXAMPLES.keys(), expected.keys())
+        if all(pair == ("", "") for pair in EXAMPLES.values()):
+            self.skipTest("All three examples.py pairs are empty")
+        for name, verdicts in expected.items():
+            with self.subTest(example=name):
+                reference, answer = EXAMPLES[name]
+                self.assertTrue(reference.strip() and answer.strip(), "Incomplete example")
+                results = check(reference, answer)
+                self.assertEqual([r.verdict for r in results], verdicts)
+
     def test_mixed_claims(self):
         results = check("Customers may return unopened items.",
                         "Customers can return unopened items, but shipping is free.")

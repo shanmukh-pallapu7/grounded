@@ -12,8 +12,8 @@ python3 main.py --reference <(echo 'Shipping is free. Refunds take up to 5 days.
 ```
 
 For your own UTF-8 files, use `python3 main.py --reference policy.txt --answer answer.txt`.
-Running `python3 main.py` alone runs completed pairs in `examples.py`. The three
-slots start empty. Run the independent tests with `python3 -m unittest -v`.
+Running `python3 main.py` alone runs completed pairs in `examples.py`.
+Run the tests with `python3 -m unittest -v`.
 
 ## How to read a verdict
 
@@ -38,8 +38,14 @@ no close match. Similarity alone can never establish support.
 A word list won't catch every condition. An unfamiliar restriction may get
 a generic explanation. Equivalent paraphrases such as “a fortnight” and
 “14 days” can fail. The number rule skips common bounds and multiple numbers, so it can miss
-real conflicts involving deadlines. Compound claims and rules
-spread across sentences can also be missed. The checker evaluates only what
+real conflicts involving deadlines. Compound claims can also be missed.
+
+The checker misses exceptions stated in a separate sentence. For example,
+if the policy says “Shipping is free. Oversized items are excluded.” the
+checker marks “Shipping is free.” as supported because it matches the first
+sentence without applying the exception.
+
+The checker evaluates only what
 the answer says and does not check for facts it should have included.
 
 I'd improve numeric comparisons first by distinguishing exact values from
