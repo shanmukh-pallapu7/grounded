@@ -12,8 +12,6 @@ class CheckerTests(unittest.TestCase):
             "Mixed": ["SUPPORTED", "UNSUPPORTED"],
         }
         self.assertEqual(EXAMPLES.keys(), expected.keys())
-        if all(pair == ("", "") for pair in EXAMPLES.values()):
-            self.skipTest("All three examples.py pairs are empty")
         for name, verdicts in expected.items():
             with self.subTest(example=name):
                 reference, answer = EXAMPLES[name]
